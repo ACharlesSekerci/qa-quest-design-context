@@ -1,0 +1,88 @@
+TASK
+====
+Design new screens for the upcoming "QA Chaos Mode" — a survival game mode
+where players are dropped into realistic QA workplace disaster scenarios and
+have to make decisions under pressure. Each scenario has a story arc with
+multiple decision points, each decision has consequences (good, neutral,
+disastrous), and the player gets a "survival score" at the end.
+
+The 8 scenarios already exist (see /04_chaos_scenarios/ in this bundle):
+  Bug-themed (B1–B4):
+    - B1: It Works on My Machine
+    - B2: Friday Deploy Roulette
+    - B3: Scope Creep Avalanche
+    - B4: The Bug Nobody Believes
+  Test-themed (T1–T4):
+    - T1: The Flaky Test Haunting
+    - T2: API Breaking Change
+    - T3: The Database Migration
+    - T4: Security Breach Drill
+
+The data model is in /03_chaos_model/ChaosMode.kt — please read it so the
+designs reflect the actual structure (scenarios, choices, consequences,
+scoring).
+
+WHAT I NEED — 5 SCREENS
+=======================
+1. CHAOS MODE HOME (selector)
+   - Grid or list of the 8 scenarios as cards.
+   - Each card shows: scenario title, B/T category badge, difficulty,
+     and a "completed / in progress / locked" state.
+   - A header that sells the mode ("Survive the chaos. Make the call.").
+
+2. SCENARIO INTRO SCREEN
+   - Cinematic, dramatic narrative briefing before play starts.
+   - Sets the scene ("It's 4:47 PM on Friday. The deploy just went red…").
+   - One big "ENTER THE CHAOS" CTA button.
+
+3. DECISION SCREEN (the core gameplay screen)
+   - Top: current situation text / the unfolding story beat.
+   - Middle: 3–4 decision choices, each with a subtle risk hint
+     (e.g., color-coded edges or icons — safe / risky / unknown).
+   - Bottom: status bar (turn counter, calm/panic meter, time pressure).
+
+4. CONSEQUENCE SCREEN
+   - Shows the fallout of the decision the player just made.
+   - Either "things stabilized" (positive) or "everything is on fire" (bad).
+   - Short narrative + visual reaction (animation / icon).
+   - "Continue" button to next decision.
+
+5. CHAOS RESULT SCREEN
+   - End-of-scenario survival score.
+   - Recap of decisions made (a timeline of choices and outcomes).
+   - "Lessons Learned" section — 2–3 real-world QA takeaways.
+   - Buttons: "Play Again" / "Pick Another Scenario" / "Share".
+
+VISUAL DIRECTION
+================
+- Match the existing dark navy + gold "millionaire" aesthetic shown in the
+  screenshots (/06_screenshots_PUT_YOURS_HERE/). Look at Color.kt and
+  Theme.kt in /01_theme/ for the exact palette.
+- Chaos Mode should feel MORE intense than the other modes:
+    * Add red/orange warning accents on top of the navy/gold base.
+    * Subtle glitch / scanline / "alert" iconography.
+    * Slightly more cinematic — think "incident war room" meets "game show".
+- Keep the same Compose-native component style (rounded corners, gradient
+  backgrounds, glowing primary buttons) so the new screens feel native to
+  the app, not bolted on.
+- Mobile-first portrait. Designs need to translate cleanly to BOTH Android
+  (Jetpack Compose) and iOS (SwiftUI), since the codebases are separate.
+
+CONSTRAINTS
+===========
+- Reuse the existing color palette from /01_theme/Color.kt where possible.
+  Only add new colors for the chaos-specific warning palette.
+- Reuse Lottie animations in /05_assets/ where they fit (sword for
+  "engage", coin_flip for "decision", loading for transitions).
+- No new fonts — stick with what's defined in /01_theme/Type.kt.
+- No bottom navigation bar in chaos mode — it's a focused, immersive flow.
+- Designs should be implementable in Jetpack Compose without exotic
+  custom drawing (favor stacked Boxes, gradients, Lottie, and standard
+  shapes over manual Canvas work).
+
+DELIVERABLES
+============
+For each of the 5 screens above, please produce:
+  - A high-fidelity mockup (mobile portrait, ~390x844pt iPhone size).
+  - A short callout list of the components / colors / animations used,
+    so I can map it back to Compose code.

@@ -1,0 +1,5 @@
+QA Quest — a mobile quiz app that helps QA engineers and testers sharpen their skills through gamified questions across categories like Selenium, API Testing, SQL, Agile, ISTQB, Java, Python, Manual Testing, and more.
+
+Available on Android (Jetpack Compose) and iOS (SwiftUI), built as two independent native codebases that share the same visual identity.
+
+Visual style: "Who Wants to Be a Millionaire" inspired — dark navy and deep purple gradients, gold accents, glowing buttons, dramatic spotlight feel. Mobile-first portrait. Currently live as v1.5.1 on Google Play and v1.1 on the App Store (in review).
